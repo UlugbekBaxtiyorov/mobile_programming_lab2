@@ -1,0 +1,184 @@
+Main Function
+
+1. The main function is the starting point of a program. In Java, it's static so you can run the program without creating an object of the class first.
+2.Java: public static void main(String[] args) — It returns nothing (void), takes a string array for arguments, and must be public.
+C++: int main() — It returns an integer, can take different parameters, and doesn't use access modifiers.
+3.The return value from main tells the operating system if the program succeeded (0) or failed (non-zero). In Java, you use System.exit(1) to end the program with a non-zero failure code.
+
+Variables
+
+1.Primitives store the value directly on the stack.
+References store a memory address on the stack that points to the actual data on the heap.
+
+2. Local scope: The variable is only available inside the method it's declared in.
+Static scope: The variable is available throughout the program's entire run.
+
+3.Static Typing (C++/Java): Variable types are checked before the program runs, catching errors early.
+Dynamic Typing (Python/JavaScript): Variable types are checked during execution, allowing for more flexibility.
+
+Control Flow
+
+1.A while loop checks its condition at the start, so it may not run at all. A do-while loop always runs the code inside at least once before checking the condition at the end.
+2.A switch statement is a shortcut to pick one block of code to run from many options.
+case labels mark each option.
+break is used to exit the switch after a match.
+default is the fallback if no other options match.
+3.Short-circuit evaluation is a way logical operators (&& and ||) save time. They only check the second condition if they absolutely have to. This is useful for avoiding errors, like making sure an object isn't null before trying to use it.
+
+
+Functions / Methods 
+
+1. C++: Uses pass-by-value (a copy of the argument is passed), pass-by-pointer (the memory address is passed), or pass-by-reference (an alias to the original variable is passed).
+
+Java: Only uses pass-by-value. For primitive types, a copy of the value is passed. For objects, a copy of the memory address (the reference) is passed, so changes made through that reference affect the original object.
+
+2.Function overloading is when you have multiple functions with the same name but different parameters. For overloading to be valid, the functions must have different numbers of parameters or different types of parameters. The return type alone is not enough to differentiate them.
+
+3.Recursion is when a function calls itself to solve a problem. A base case is the condition that stops the recursion from continuing forever. It's the simplest version of the problem that can be solved directly. Without a base case, a recursive function would call itself endlessly, leading to an infinite loop and a crash.
+
+
+Comments 
+
+1.Comments are crucial for code maintainability because they help other people (and your future self) understand what the code is doing, why it's doing it, and any special considerations. This is especially important in a team setting, where multiple people work on the same code, as good comments reduce the time and effort needed for others to understand and modify the code.
+
+2.Documentation comment systems like Javadoc and Doxygen serve the purpose of generating professional-looking API documentation directly from comments in the source code. They allow developers to write structured, formatted comments that can be automatically turned into easy-to-read web pages or documents. This creates a single source for both code and documentation, ensuring they stay in sync.
+
+3.The philosophy "good code is self-documenting" means that code should be written so clearly that its purpose is obvious without extra comments. This is achieved through clear variable names, well-structured logic, and small, single-purpose functions. However, comments are still necessary for:
+
+Why: Explaining why a certain decision was made (e.g., "This complex algorithm is used for performance reasons").
+
+Non-obvious logic: Describing a complex or tricky algorithm.
+
+External context: Providing links to related issues or requirements documents.
+
+Limitations/Assumptions: Highlighting potential edge cases or assumptions the code relies on.
+
+
+Classes
+
+
+1. A class is a blueprint or a template for creating objects. It defines the properties (data) and behaviors (methods) that all objects of that type will have. An object is a specific instance of a class. For example, Car is a class, while myCar is an object created from that class, with its own unique color, speed, and other properties.
+
+2.These specifiers control who can access the members (variables and methods) of a class.
+
+public: Members are accessible from anywhere.
+
+private: Members are only accessible within the same class. This is used for data hiding to protect the internal state of an object.
+
+protected: Members are accessible within the same class and by any subclasses (child classes) that inherit from it.
+
+3.A constructor is a special method that is automatically called when a new object of a class is created. Its purpose is to initialize the object's state. A default constructor is a constructor that takes no arguments. It is provided automatically by the compiler if you do not define any other constructors in your class. If you define your own constructor (even one that takes arguments), the compiler will not provide the default constructor automatically.
+
+
+Enums
+
+1. Using enums over strings or integers provides several key advantages:
+
+Type Safety: The compiler can check if you are using a valid enum value. This prevents errors that could arise from typos in strings or using invalid integer values.
+
+Readability: Enums use meaningful names, like Color.RED, which makes the code much easier to read and understand compared to using 1 or "red".
+
+Maintainability: If you need to change a value, you only need to change it in one place (the enum definition). This is much better than searching for and replacing a specific string or integer throughout the entire codebase.
+
+2.Enums improve type safety because they are a distinct data type. A method that expects an enum of Color will not accept an integer or a string, forcing you to use only the defined, valid values.
+
+They improve self-documentation because the enum's name and its values (e.g., enum Day { MONDAY, TUESDAY }) clearly describe the purpose of the variable or field without needing extra comments. The code itself becomes a form of documentation
+
+3.C++: C++ enums (specifically enum class) are type-safe. They are basically a way to create a set of named integer constants. A traditional C++ enum is not type-safe and can be implicitly converted to an integer. They cannot have methods or fields.
+
+
+Java: Java's enum is a full-fledged class. Each enum constant is a static final object of the enum type. Because they are classes, Java enums can have:
+
+Fields: They can hold data (e.g., RED(0xFF0000)).
+
+Methods: They can have methods, including constructors and abstract methods that each enum constant must implement.
+
+Implementation of Interfaces: They can also implement interfaces. This makes Java enums far more powerful and object-oriented than their C++ counterparts.
+
+Inheritance
+
+1. "is-a" relationship (Inheritance): This relationship is used when one class is a specialized version of another. For example, a Car is a Vehicle. It inherits properties and behaviors from the parent class.
+
+"has-a" relationship (Composition): This relationship is used when one class contains or "has" an object of another class. For example, a Car has an Engine. This allows a class to reuse the functionality of other classes without being a subtype of them.
+
+2.Method overriding is when a subclass provides a specific implementation for a method that is already defined in its superclass.
+
+In C++, the virtual keyword on a base class method allows it to be overridden. The override keyword in the subclass is optional but highly recommended to ensure you are correctly overriding a method and not just creating a new one with the same name.
+
+In Java, the @Override annotation is optional but signals to the compiler that the method is intended to override a superclass method. This helps catch common errors like misspellings or incorrect method signatures.
+
+3. "is-a" vs. "has-a" Relationship
+
+1."is-a" relationship (Inheritance): This relationship is used when one class is a specialized version of another. For example, a Car is a Vehicle. It inherits properties and behaviors from the parent class.
+
+"has-a" relationship (Composition): This relationship is used when one class contains or "has" an object of another class. For example, a Car has an Engine. This allows a class to reuse the functionality of other classes without being a subtype of them.
+
+2.Method overriding is when a subclass provides a specific implementation for a method that is already defined in its superclass.
+
+In C++, the virtual keyword on a base class method allows it to be overridden. The override keyword in the subclass is optional but highly recommended to ensure you are correctly overriding a method and not just creating a new one with the same name.
+
+In Java, the @Override annotation is optional but signals to the compiler that the method is intended to override a superclass method. This helps catch common errors like misspellings or incorrect method signatures.
+
+3.The "Diamond Problem" occurs in multiple inheritance when a class inherits from two classes that both inherit from a single base class. This creates a "diamond" shape in the class hierarchy. The problem is that the final class gets two copies of the base class's members, leading to ambiguity about which one to use.
+
+C++ addresses this using virtual inheritance. By inheriting virtually, a class ensures that only one shared base class subobject is created, resolving the ambiguity.
+
+Java avoids the problem entirely by not allowing multiple inheritance of classes. Instead, Java uses interfaces, which can be implemented by multiple classes. Since interfaces only provide method signatures (and default methods), they don't introduce the same ambiguity regarding data members, effectively solving the "Diamond Problem" by not having it.
+
+
+Mixins (in Flutter, Multiple Inheritance in C++) and Interfaces 
+
+1. The primary goal of mixins and interfaces with default methods is to share code easily between different classes without the rigid "is-a" relationship of traditional inheritance. This allows classes to gain new abilities or functionalities without being part of the same class hierarchy, promoting more flexible code reuse. For example, both a Car and a Dog can have the Savable ability without one being a subtype of the other.
+2. Java's default methods in an interface allow you to add a method with a body (implementation) directly to the interface. This works like a mixin because any class that implements that interface automatically inherits the code in the default method, allowing it to "mix in" that new functionality without needing to be in an inheritance relationship
+3. Inheritance ("is-a"): Best for strong, hierarchical relationships, but it's rigid and limited to a single parent class. It can lead to complex and messy class trees.
+
+Composition ("has-a"): Highly flexible, as it allows classes to be built from independent components. However, it can require more code to manage the delegation of calls to the internal components.
+
+Mixin-like Patterns (default methods): Provide a balance between the two. They offer the code reuse of inheritance without the rigid hierarchy and reduce the boilerplate code needed for composition. The main drawback is potential complexity if many interfaces with default methods are used, leading to potential ambiguity
+
+
+Polymorphism
+
+1. Compile-time (Static) Polymorphism: This is a type of polymorphism that is resolved by the compiler at compile time. It's also known as early binding. A clear example is method overloading, where multiple methods have the same name but different parameters. The compiler knows which method to call based on the arguments provided.
+
+Runtime (Dynamic) Polymorphism: This is resolved at runtime. It's also known as late binding. The best example is method overriding, where a subclass provides a specific implementation for a method already defined in its superclass. The program doesn't know which method to call until the code is actually running and the type of the object is known.
+
+2. An abstract class is a class that cannot be instantiated on its own and may contain both abstract methods (without a body) and concrete methods (with a body). It is used to provide a common base for a group of related classes.
+
+An interface (in Java) or a class with only pure virtual functions (in C++) is a contract that defines a set of behaviors. It can only contain method signatures (and default methods in modern Java). It is used to define a capability that unrelated classes can share.
+
+Use Cases: Use an abstract class when you have a strong "is-a" relationship and want to share common code among subclasses. Use an interface when you want to define a common behavior or capability that multiple, unrelated classes can implement.
+
+3. Both interfaces and abstract classes are used to achieve polymorphism by defining a contract that other classes must follow. You can create a variable of the abstract class or interface type and have it refer to an object of a concrete subclass that implements or extends it. This allows you to write code that works with a variety of different object types through a single, consistent interface. When a method is called on this variable, the correct implementation (from the concrete class) is executed at runtime, which is the essence of dynamic polymorphism.
+
+
+Async Operations 
+
+1. The primary problem that asynchronous programming solves is blocking. In synchronous programs, when an operation like a network request or file access is started, the program stops and waits for that operation to finish before it can do anything else. This can cause the entire application to freeze. Asynchronous programming allows these long-running tasks to run in the background, freeing up the main program to continue executing other tasks and keeping the application responsive.
+
+2. Concurrent execution is when multiple tasks are processed over the same period of time, but they don't necessarily run at the same instant. A single CPU core can switch between tasks quickly, giving the illusion of them running simultaneously. Think of a waiter juggling multiple orders.
+
+Parallel execution is when multiple tasks are truly running at the exact same time. This requires a system with multiple processing units (like a multi-core CPU), with each core handling a different task simultaneously. Think of two waiters taking orders at the same time.
+
+3.A Future or Promise is a placeholder object that represents the eventual result of an asynchronous operation.
+
+It is returned immediately when an asynchronous task is started.
+
+It can be used to check if the task is complete, wait for the result, or get the result once it's available.
+
+In Java, Future and CompletableFuture allow you to manage the outcome of a task, check its status, or attach a callback function to be executed when the task finishes. In C++, std::future serves a similar purpose, providing a way to access the result of an asynchronous task run on a separate thread.
+
+
+Exceptions
+
+1.try: Code that might fail. catch: Code that handles the failure. finally: Code that always runs for cleanup.
+
+C++ uses RAII instead of finally. Resources are tied to an object, and they are automatically cleaned up when the object is destroyed, even if there's an error.
+
+2.Java has checked exceptions (must be handled) for predictable errors and unchecked exceptions (don't have to be handled) for programming mistakes.
+
+C++ does not make this distinction; all exceptions are unchecked.
+
+3.Advantages: Exceptions keep error handling separate from the main code, making it cleaner and easier to read.
+
+Disadvantages: They can be slower, hide the flow of the program, and make the code's behavior less predictable.
